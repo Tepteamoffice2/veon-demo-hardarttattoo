@@ -1,0 +1,61 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import { SOON } from "../data";
+import mask from "../assets/photos/work-mask.jpg";
+import flow from "../assets/photos/work-flow.jpg";
+import kozachka from "../assets/photos/work-kozachka.jpg";
+import tree from "../assets/photos/work-tree.jpg";
+import thorns from "../assets/photos/work-thorns.jpg";
+import cranes from "../assets/photos/work-cranes.jpg";
+const BIG = "(min-width: 960px) 56vw, 100vw", SMALL = "(min-width: 960px) 40vw, 80vw";
+// reveal: лише світлі кадри, бо темний відбиток не читається; calm: без ефекту на телефоні.
+const works = [
+  { area: "a", src: mask, sizes: BIG, reveal: true, calm: true, alt: "Кольорова маска демона поверх черепа на плечі", cap: "Маска й череп у кольорі, плече" },
+  { area: "b", src: flow, sizes: SMALL, reveal: true, alt: "Чорні плавні форми з крапковою тінню від плеча до передпліччя", cap: "Плавні форми з крапковою тінню, уся рука" },
+  { area: "c", src: kozachka, sizes: SMALL, pos: "50% 30%", alt: "Постать у вишиванці з червоною стрічкою, вінком і шаблею на передпліччі", cap: "Постать у вишиванці з шаблею, передпліччя" },
+  { area: "d", src: tree, sizes: SMALL, reveal: true, pos: "50% 10%", alt: "Дерево тонкою лінією з корінням, що обплітає геометричну фігуру, на передпліччі", cap: "Дерево й геометрія тонкою лінією, передпліччя" },
+  { area: "e", src: thorns, sizes: SMALL, alt: "Суцільно чорне терня від плеча до ліктя", cap: "Терня суцільним чорним, рука" },
+  { area: "f", src: cranes, sizes: BIG, reveal: true, alt: "Два журавлі з розкритими крилами над червоними лотосами на спині", cap: "Журавлі й лотоси, спина" },
+];
+---
+<Section id="works" rec="R-007">
+  <div class="container wrap">
+    <div class="top">
+      <h2>Роботи, які вже на шкірі</h2>
+      <FutureLink note={SOON} class="works-all">Усі роботи</FutureLink>
+    </div>
+    <div class="wall">
+      {works.map((w) => (
+        <figure class={`w w--${w.area}`}>
+          <Photo src={w.src} alt={w.alt} sizes={w.sizes} reveal={w.reveal} calm={w.calm} position={w.pos} class="shot" />
+          <figcaption class="small">{w.cap}</figcaption>
+        </figure>
+      ))}
+    </div>
+  </div>
+</Section>
+<style>
+  .wrap { padding-block: var(--s-8); }
+  .top { margin-bottom: var(--s-3); }
+  .wall { display: grid; gap: var(--s-5); }
+  @media (min-width: 960px) { .top :global(.works-all .future-link__note) { left: auto; right: 0; } }
+  .w :global(.shot) { aspect-ratio: 4 / 5; }
+  .w { display: flex; flex-direction: column; }
+  figcaption { margin-top: 12px; }
+  @media (max-width: 959px) {
+    .w--b, .w--d { width: 80%; }
+    .w--c, .w--e { width: 80%; margin-left: auto; }
+    .w--a, .w--f { margin-inline: calc(-1 * var(--space)); }
+    .w--a figcaption, .w--f figcaption { padding-inline: var(--space); }
+  }
+  @media (min-width: 960px) {
+    .wrap { padding-block: var(--s-8) var(--s-12); }
+    .top { display: flex; justify-content: space-between; align-items: end; gap: var(--gap); margin-bottom: var(--s-5); }
+    .wall { gap: var(--s-5) var(--gap); grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-areas: "a a a a a a a b b b b b" "a a a a a a a c c c c c" "d d d d d f f f f f f f" "e e e e e f f f f f f f"; }
+    .w--a { grid-area: a; } .w--b { grid-area: b; } .w--c { grid-area: c; } .w--d { grid-area: d; } .w--e { grid-area: e; } .w--f { grid-area: f; }
+    .w :global(.shot) { aspect-ratio: 5 / 4; }
+    .w--a :global(.shot), .w--f :global(.shot) { aspect-ratio: auto; flex: 1; min-height: 0; }
+  }
+</style>

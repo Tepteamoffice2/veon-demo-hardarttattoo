@@ -1,0 +1,31 @@
+---
+import Section from "./Section.astro";
+import { REVIEWS } from "../data";
+---
+<Section id="reviews" rec="R-008">
+  <div class="container wrap grid">
+    <div class="top">
+      <h2>4,9 у Google: 492 відгуки</h2>
+      <p class="small muted">Рейтинг станом на 29.12.2026. Нижче відгуки клієнтів із сайту студії.</p>
+    </div>
+    {REVIEWS.map((r, i) => (
+      <figure class={`r r${i}`}>
+        <blockquote><p>{r.text}</p></blockquote>
+        <figcaption class="name">{r.name}</figcaption>
+      </figure>
+    ))}
+  </div>
+</Section>
+<style>
+  .wrap { row-gap: var(--s-5); padding-block: var(--s-8) var(--s-12); }
+  .top, .r { grid-column: 1 / -1; }
+  .top p { margin-top: var(--s-2); }
+  .name { margin-top: var(--s-2); color: var(--color-primary); }
+  .r0 blockquote { font-size: var(--text-quote); line-height: 1.4; }
+  @media (min-width: 960px) {
+    .wrap { row-gap: var(--s-8); padding-block: var(--s-20); }
+    .r0 { grid-column: 1 / 9; }
+    .r1 { grid-column: 1 / 7; }
+    .r2 { grid-column: 7 / 13; }
+  }
+</style>

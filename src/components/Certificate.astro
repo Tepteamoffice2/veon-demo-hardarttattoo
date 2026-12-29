@@ -1,0 +1,32 @@
+---
+import Section from "./Section.astro";
+import { INSTAGRAM, PHONE, PHONE_TEXT } from "../data";
+---
+<Section id="certificate" rec="R-009">
+  <div class="container">
+    <div class="sheet">
+      <h2><span>Сертифікат на тату від</span> <strong>1000 грн</strong></h2>
+      <div class="rules">
+        <p>Мінімальна сума 1000 грн. Майстра можна обрати одразу або залишити вибір власнику. Якщо сеанс коштує більше, різницю доплачують.</p>
+        <div class="actions">
+          <a class="btn" href={INSTAGRAM}>Замовити сертифікат</a>
+          <a class="link" href={PHONE}>{PHONE_TEXT}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Section>
+<style>
+  :global(#certificate) { position: relative; background: var(--color-soft); }
+  :global(#certificate)::after { content: ""; position: absolute; inset: 50% 0 0; background: var(--color-primary); }
+  .sheet { position: relative; z-index: 1; display: grid; gap: var(--s-3); padding: var(--s-3); background: var(--color-surface); border: 2px solid var(--color-text); }
+  h2 span { display: block; text-wrap: balance; }
+  h2 strong { display: block; margin-top: var(--s-1); font-weight: 400; font-size: var(--text-figure); line-height: 1; color: var(--color-primary); white-space: nowrap; }
+  .actions { margin-top: var(--s-3); }
+  @media (max-width: 639px) { h2 strong { font-size: 13.5vw; } }
+  @media (min-width: 960px) {
+    .sheet { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s-5); align-items: center; padding: var(--s-5); margin-inline: calc(100% / 12); }
+    h2 { font-size: var(--text-row); }
+    h2 strong { font-size: clamp(3.75rem, 7.3vw, 6.6rem); }
+  }
+</style>

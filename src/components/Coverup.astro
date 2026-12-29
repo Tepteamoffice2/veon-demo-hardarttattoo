@@ -1,0 +1,52 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import before from "../assets/photos/cover-before.jpg";
+import after from "../assets/photos/cover-after.jpg";
+import { INSTAGRAM } from "../data";
+const sizes = "(min-width: 960px) 56vw, 100vw";
+---
+<Section id="coverup" rec="R-005,G-R004">
+  <div class="container grid wrap">
+    <figure class="cmp" data-compare>
+      <div class="cmp__stage">
+        <Photo src={before} alt="До: бліде старе тату з черепом і стрічкою на грудях" sizes={sizes} class="cmp__img" />
+        <Photo src={after} alt="Після: на тому самому місці щільний синьо-сірий череп, старого малюнка не видно" sizes={sizes} class="cmp__img cmp__after" />
+        <input type="range" min="0" max="100" value="50" step="1" aria-label="Порівняти до і після" />
+        <span class="cmp__grip" aria-hidden="true"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6" /></svg></span>
+      </div>
+      <figcaption class="small"><span>До</span><span>Після</span></figcaption>
+    </figure>
+    <div class="txt">
+      <h2>Перекриття старих тату</h2>
+      <p>Партак не вирок. У більшості випадків старе тату можна перекрити або оновити. Іноді варто частково видалити його лазером. Надішли фото, підберемо варіант.</p>
+      <a class="btn" href={INSTAGRAM}>Показати старе тату</a>
+    </div>
+  </div>
+</Section>
+<style>
+  #coverup, :global(#coverup) { background: var(--color-surface); }
+  .wrap { row-gap: var(--s-3); padding-block: 0 var(--s-8); }
+  .cmp, .txt { grid-column: 1 / -1; }
+  .cmp { margin-inline: calc(-1 * var(--space)); }
+  .cmp__stage { position: relative; display: grid; grid-template-columns: 1fr 1fr; overflow: hidden; }
+  .cmp__stage :global(.cmp__img) { aspect-ratio: 1; }
+  input, .cmp__grip { display: none; }
+  figcaption { display: flex; justify-content: space-between; padding: 12px var(--space) 0; }
+  :global(.js) .cmp__stage { --p: 50; grid-template-columns: 1fr; }
+  :global(.js) .cmp__stage :global(.cmp__img) { grid-area: 1 / 1; }
+  :global(.js) .cmp__stage :global(.cmp__after) { clip-path: inset(0 0 0 calc(var(--p) * 1%)); }
+  :global(.js) .cmp__stage::after { content: ""; position: absolute; inset-block: 0; left: calc(var(--p) * 1% - 1.5px); width: 3px; background: var(--color-primary); pointer-events: none; }
+  :global(.js) input { display: block; position: absolute; inset: 0; z-index: 2; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  :global(.js) .cmp__grip { display: grid; place-items: center; position: absolute; z-index: 1; top: 50%; left: calc(var(--p) * 1%); width: 52px; height: 52px; transform: translate(-50%, -50%); background: var(--color-primary); color: var(--color-bg); pointer-events: none; }
+  :global(.js) input:focus-visible + .cmp__grip { outline: 3px solid var(--color-bg); box-shadow: 0 0 0 6px var(--color-primary); }
+  .txt h2 { margin-bottom: var(--s-3); }
+  .txt .btn { margin-top: var(--s-3); }
+  @media (min-width: 960px) {
+    .wrap { padding-block: var(--s-12); align-items: center; }
+    .cmp { grid-column: 1 / 8; margin-inline: 0; }
+    figcaption { padding-inline: 0; }
+    .cmp__stage :global(.cmp__img) { aspect-ratio: 8 / 7; }
+    .txt { grid-column: 8 / -1; padding-left: var(--s-5); }
+  }
+</style>

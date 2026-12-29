@@ -1,0 +1,57 @@
+---
+import { Image } from "astro:assets";
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import logo from "../assets/brand/logo-paper.png";
+import { INSTAGRAM, PHONE, PHONE_TEXT, MAP, TIKTOK, SOON } from "../data";
+---
+<Section id="contacts" rec="R-003" class="on-violet">
+  <div class="container wrap grid">
+    <h2><span class="addr">Шевченка, 60/17</span> <span class="hours">Щодня з 11:00 до 19:00</span></h2>
+    <div class="way">
+      <p>Львів, вул. Шевченка, 60/17</p>
+      <a class="link" href={MAP} target="_blank" rel="noopener">Відкрити на карті</a>
+    </div>
+    <div class="write">
+      <h3>Що написати</h3>
+      <p>Ідея або референс, місце на тілі, приблизний розмір.</p>
+      <div class="actions">
+        <a class="btn" href={INSTAGRAM}>Написати в Instagram</a>
+        <a class="call" href={PHONE}>{PHONE_TEXT}</a>
+      </div>
+    </div>
+  </div>
+</Section>
+<footer class="on-violet foot">
+  <div class="container foot__in small">
+    <a class="foot__logo" href="#hero"><Image src={logo} alt="Hard Art Tattoo, на початок" width={128} densities={[1, 2]} /></a>
+    <ul>
+      <li><a class="link" href={INSTAGRAM}>Instagram</a></li>
+      <li><a class="link" href={TIKTOK}>TikTok</a></li>
+      <li><FutureLink note={SOON} class="future-link--end">EN</FutureLink></li>
+      <li><FutureLink note={SOON} class="future-link--end">Політика конфіденційності</FutureLink></li>
+    </ul>
+  </div>
+</footer>
+<style>
+  .wrap { row-gap: var(--s-5); padding-block: var(--s-12) var(--s-8); }
+  h2, .way, .write { grid-column: 1 / -1; }
+  .addr, .hours { display: block; }
+  .addr { font-size: clamp(1.75rem, 8.4vw, 7.75rem); line-height: 1; white-space: nowrap; }
+  .hours { margin-top: var(--s-2); }
+  .write h3 { margin-bottom: var(--s-1); }
+  .write .actions { margin-top: var(--s-3); }
+  .call { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 12px 24px; border: 2px solid currentColor; border-radius: var(--radius-btn); font-weight: 600; text-decoration: none; white-space: nowrap; transition: transform var(--dur-tap) var(--ease-out), background-color var(--dur-tap) var(--ease-out); }
+  .call:active { transform: translateY(2px); }
+  @media (hover: hover) { .call:hover { background: var(--color-bg); color: var(--color-primary); } }
+  .foot { padding-block: var(--s-3) calc(var(--s-5) + env(safe-area-inset-bottom)); }
+  .foot__in { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-2) var(--s-5); padding-top: var(--s-3); border-top: 2px solid var(--color-line); }
+  .foot__logo { display: block; }
+  ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-3); }
+  @media (max-width: 639px) { .write .btn, .write .call { width: 100%; } }
+  @media (min-width: 960px) {
+    .wrap { padding-block: var(--s-20) var(--s-12); row-gap: var(--s-8); }
+    .way { grid-column: 1 / 6; }
+    .write { grid-column: 7 / -1; }
+  }
+</style>

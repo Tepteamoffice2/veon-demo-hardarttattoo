@@ -1,0 +1,57 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import { SOON } from "../data";
+import draw from "../assets/photos/process-draw.jpg";
+import koi from "../assets/photos/process-koi.jpg";
+const q = "(min-width: 960px) 25vw, 100vw";
+---
+<Section id="process" rec="R-010">
+  <div class="container"><h2>Ескіз. Трансфер. Тату.</h2></div>
+  <ol class="strip">
+    <li>
+      <Photo src={draw} alt="Майстер малює ескіз стилусом на планшеті" sizes={q} class="frame" position="58% 50%" />
+      <div class="t"><h3>Ескіз</h3><p>Обговорюємо ідею, стиль, розмір і місце, готуємо декілька варіантів.</p></div>
+    </li>
+    <li>
+      <Photo src={koi} only="print" alt="Рибка й вузол на передпліччі, показані фіолетовим" sizes={q} class="frame" position="60% 60%" tone="--print-b:1.25;--print-c:1.5" />
+      <div class="t"><h3>Трансфер</h3><p>Переносимо ескіз на шкіру трансферним папером.</p></div>
+    </li>
+    <li>
+      <Photo src={koi} alt="Та сама рука: рибка й вузол червоною лінією" sizes="(min-width: 960px) 50vw, 100vw" class="frame" position="60% 72%" />
+      <div class="t"><h3>Тату</h3><p>Працюємо стерильними інструментами.</p></div>
+    </li>
+  </ol>
+  <div class="container prep">
+    <div>
+      <h3>Перед сеансом</h3>
+      <ul><li>Виспись</li><li>Не вживай алкоголь за добу</li><li>Поїж</li><li>Пий достатньо води</li></ul>
+    </div>
+    <div>
+      <h3>Після</h3>
+      <p>Майстер пояснює догляд, можна звернутися по корекцію.</p>
+      <FutureLink note={SOON}>Поради з догляду</FutureLink>
+    </div>
+  </div>
+</Section>
+<style>
+  h2 { padding-block: var(--s-8) var(--s-3); }
+  ol, ul { list-style: none; padding: 0; }
+  .strip :global(.frame) { aspect-ratio: 5 / 4; }
+  .t { padding: var(--s-2) var(--space) var(--s-3); }
+  .t h3, .prep h3 { margin-bottom: var(--s-1); }
+  .prep { display: grid; gap: var(--s-5); padding-block: var(--s-3) var(--s-8); }
+  .prep li { padding-block: 12px; border-top: 1px solid var(--color-line); }
+  @media (min-width: 960px) {
+    h2 { padding-block: var(--s-12) var(--s-5); }
+    .strip { display: grid; grid-template-columns: 3fr 3fr 6fr; }
+    .strip :global(.frame) { aspect-ratio: auto; height: clamp(420px, 38vw, 680px); }
+    .t { padding: var(--s-3) var(--s-3) 0; max-width: 36ch; }
+    .strip li:first-child .t { padding-left: max(var(--space), calc((100vw - var(--container)) / 2)); max-width: none; }
+    .prep { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--gap); padding-block: var(--s-8) var(--s-5); }
+    .prep > div:first-child { grid-column: 1 / 8; }
+    .prep > div:last-child { grid-column: 9 / -1; }
+    .prep ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--gap); }
+  }
+</style>

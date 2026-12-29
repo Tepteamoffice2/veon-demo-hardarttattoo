@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Styles from "../components/Styles.astro";
+import Works from "../components/Works.astro";
+import Coverup from "../components/Coverup.astro";
+import Process from "../components/Process.astro";
+import Reviews from "../components/Reviews.astro";
+import Faq from "../components/Faq.astro";
+import Certificate from "../components/Certificate.astro";
+import Contacts from "../components/Contacts.astro";
+import BottomBar from "../components/BottomBar.astro";
+import { INSTAGRAM, TIKTOK } from "../data";
+const schema = {
+  "@context": "https://schema.org", "@type": "TattooParlor", name: "Hard Art Tattoo", telephone: "+380960554044",
+  address: { "@type": "PostalAddress", streetAddress: "вул. Шевченка, 60/17", addressLocality: "Львів", addressCountry: "UA" },
+  openingHoursSpecification: { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"], opens: "11:00", closes: "19:00" },
+  sameAs: [INSTAGRAM, TIKTOK],
+};
+---
+<Base lang="uk" title="Тату Львів: студія Hard Art Tattoo, 15 майстрів" description="Тату-студія у Львові: 15 майстрів, 21 стиль, рейтинг Google 4,9. Обери майстра за стилем або перекрий старе тату. Шевченка, 60/17, щодня 11:00–19:00.">
+  <script is:inline slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <Header slot="header" />
+  <Hero />
+  <Styles />
+  <Works />
+  <Coverup />
+  <Process />
+  <Reviews />
+  <Faq />
+  <Certificate />
+  <Contacts />
+  <BottomBar />
+  <script>import "../scripts/ui.ts";</script>
+</Base>

@@ -1,0 +1,83 @@
+---
+import Section from "./Section.astro";
+import Photo from "./Photo.astro";
+import FutureLink from "./FutureLink.astro";
+import { STYLES, INSTAGRAM, SOON } from "../data";
+---
+<Section id="styles" rec="R-002,R-003,R-011" class="on-violet">
+  <div class="container wrap">
+    <h2>Обери стиль. Покажемо майстра</h2>
+    <div class="index" data-styles>
+      {STYLES.map(({ style, masters }, i) => (
+        <details name="style" open={i === 0} class="item">
+          <summary><span class="item__name">{style}</span></summary>
+          <div class:list={["panel", `panel--${masters.length}`, { "panel--work": masters[0]?.work }]}>
+            <div class="panel__media">
+              {masters.map((x) => (
+                <article class="master">
+                  <Photo src={x.photo} alt={`${x.name}, портрет у студії`} class="face pick" position="50% 20%" sizes={masters.length === 1 && !x.work ? "(min-width: 960px) 24vw, 90vw" : "(min-width: 960px) 24vw, 46vw"} />
+                  <h3>{x.name}</h3>
+                  <FutureLink note={SOON} class="small">Сторінка майстра</FutureLink>
+                </article>
+              ))}
+              {masters.map((x) => x.work && (
+                <figure class="master">
+                  <Photo src={x.work.src} alt={x.work.alt} print class="face pick" sizes="(min-width: 960px) 24vw, 46vw" />
+                  <figcaption class="small">{x.work.caption}</figcaption>
+                </figure>
+              ))}
+            </div>
+            <div class="panel__side">
+              {masters[0]?.note && <p>{masters[0].note}</p>}
+              <a class="btn" href={INSTAGRAM}>Написати про запис</a>
+            </div>
+          </div>
+        </details>
+      ))}
+    </div>
+  </div>
+</Section>
+<style>
+  .wrap { padding-block: var(--s-8); }
+  h2 { max-width: 16ch; margin-bottom: var(--s-5); }
+  .item > summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-height: 52px; padding: 8px 12px; margin-inline: -12px; font-family: var(--font-display); font-size: var(--text-row); line-height: 1.1; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+  .item > summary::after { content: "+"; flex: none; }
+  .item[open] > summary { background: var(--color-bg); color: var(--color-primary); }
+  .item[open] > summary::after { content: "−"; }
+  .item > summary:active { text-decoration-line: underline; }
+  @media (hover: hover) { .item:not([open]) > summary:hover { text-decoration-line: underline; } }
+  .panel { padding-block: var(--s-2) var(--s-5); }
+  .panel__media { display: grid; gap: var(--s-2); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .panel--1:not(.panel--work) .panel__media { grid-template-columns: minmax(0, 1fr); }
+  .panel--3 .panel__media { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-1); }
+  .panel :global(.face) { aspect-ratio: 3 / 4; background: var(--color-text); }
+  .panel--1:not(.panel--work) :global(.face) { aspect-ratio: 1; }
+  .panel--3 :global(.face) { aspect-ratio: 1 / 2; }
+  .master h3, .master figcaption { margin-top: 12px; }
+  .panel--3 .master:last-child :global(.future-link__note), .panel--2 .master:last-child :global(.future-link__note) { left: auto; right: 0; }
+  .panel--3 h3 { font-size: clamp(0.9375rem, 1.6vw, 1.25rem); }
+  .panel__side { display: grid; gap: var(--s-2); justify-items: start; margin-top: var(--s-2); }
+  .panel__side .btn { width: 100%; }
+  /* Вибір стилю: робота проходить від відбитка до кольору, портрет відкривається тією ж межею. */
+  :global(.js) .item[open] :global(.pick .tr__color) { animation: pick var(--dur-pick) var(--ease-out) backwards; }
+  @keyframes pick { from { clip-path: inset(0 0 0 100%); } }
+  @media (min-width: 640px) { .panel__side .btn { width: auto; } }
+  @media (min-width: 960px) {
+    .wrap { padding-block: var(--s-12); }
+    h2 { max-width: none; margin-bottom: var(--s-8); }
+    .index { position: relative; min-height: 800px; }
+    .item { width: calc(50% - var(--gap)); }
+    .item > summary { min-height: 64px; }
+    .panel { position: absolute; top: 0; right: 0; width: calc(50% - var(--gap)); padding: 0; }
+    .panel--1:not(.panel--work) :global(.face) { aspect-ratio: 1 / .88; }
+    .panel--work :global(.face), .panel--2 :global(.face) { aspect-ratio: 2 / 3; }
+    .panel--work .panel__media, .panel--2 .panel__media { gap: var(--gap); }
+    .panel__side { margin-top: var(--s-3); }
+  }
+  @media (min-width: 1200px) {
+    .item[open] .panel--1:not(.panel--work) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+    .panel--1:not(.panel--work) .panel__side { align-content: end; margin: 0 0 76px; }
+    .panel--1:not(.panel--work) :global(.face) { aspect-ratio: 2 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .item[open] :global(.pick .tr__color) { animation: none; } }
+</style>
